@@ -1,0 +1,139 @@
+# define variables that tell the story
+intro = """
+Let's play a choose your own adventure game! Please enter numbers only."""
+
+# firstChoice (1 ends game)
+investigateNoise = """
+You are studying in the Norlin stacks when you hear a strange noise behind you, 
+almost like a large rock moving against another rock. You take out your earbuds and 
+slowly turn around, hesitant to find out what it was. To your surprise, you see 
+nothing out of the ordinary. What do you do next?
+1 - Put your earbuds back in and continue studying
+2 - Get up and go investigate the noise
+"""
+
+# secondChoice (1 ends game)
+secretPassagewayOpens = """
+As you investigate, you move some books around on the shelf against the wall. 
+Suddenly, you hear the noise again, and the wall starts moving to the side. To your 
+shock, a dark, secret passageway is revealed behind the wall. What do you do next?
+1 - Run away 
+2 - Enter the secret passageway
+"""
+
+# thirdChoice (2 ends game)
+discoverSecretRoom = """
+You look around. No one has noticed anything, so you quietly enter into the 
+passageway and slowly make your way down the dark hallway. You see light at the 
+end of the passageway. As you approach it, you start to make out a room and hear 
+gentle Lofi playing. As you enter the room, you see a warm fireplace crackling in 
+the corner, and books lining the walls. In the other corner is a big, cozy chair; 
+and next to it is a table with a note on it. As you approach the table, you see that 
+the note says, “OPEN ME”. What do you do?
+1 - Open the note
+2 - Sit down and take a nap in the chair
+"""
+
+# fourthChoice (1 ends game)
+readingTheNote = """
+You pick up the note and slowly open it. Hundreds of pieces of confetti come showering 
+out. Delighted, you shake it off and read the intricate lettering. It says: 
+“Each book here whispers and each word is true,
+A life's great secrets inside for you. 
+Choose a story and take a look —
+Your journey starts within a book.”
+What do you do?
+1 - Play with the confetti
+2 - Pick a book from the bookshelf
+"""
+
+# fifthChoice (6 ends game)
+pickingABook = """
+Your focus shifts to the bookshelves. You look up, and suddenly realize that what 
+you thought was a single room must be a tower. The ceiling goes as far as you can see, 
+and every inch of every wall is covered in books. The books are all different colors, 
+shapes, and sizes, but each has the same gold lettering, glimmering in the dancing glow
+of the fire. As you read the titles, you start to recognize the names of the greatest 
+historical figures that the world has ever known. You are especially interested in Betty 
+White, Steve Irwin, Jane Goodall, Theodore Roosevelt, and Fred Rogers. What do you do?
+1 - Open Betty White's book
+2 - Open Steve Irwin's book
+3 - Open Jane Goodall's book
+4 - Open Theodore Roosevelt's book
+5 - Open Fred Rogers' book
+6 - Spend a few more minutes looking at the names and then head home. History is boring.
+"""
+
+# dictionary that allows the text of fifthChoice to be inserted into the story
+pickingABookChoices = {
+    "1": "Betty White",
+    "2": "Steve Irwin",
+    "3": "Jane Goodall",
+    "4": "Theodore Roosevelt",
+    "5": "Fred Rogers"
+}
+
+# begin game
+print(intro)
+run = True
+
+# first decision point
+firstChoice = input(investigateNoise)
+while (firstChoice != "1" and firstChoice != "2"):
+    print("Please enter either 1 or 2.")
+    firstChoice = input(investigateNoise) # repeats prompt if user does not enter one of the options
+if (firstChoice == "1"):
+    print("You continue a long, boring day of studying. The end.")
+    run = False # game over
+else: 
+    # second decision point
+    secondChoice = input(secretPassagewayOpens)
+    while (secondChoice != "1" and secondChoice != "2"):
+        print("Please enter either 1 or 2.")
+        secondChoice = input(secretPassagewayOpens)
+    if (secondChoice == "1"):
+        print("You go home and have a long, boring day of watching TV.")
+        run = False
+    else:
+        # third decision point
+        thirdChoice = input(discoverSecretRoom)
+        while (thirdChoice != "1" and thirdChoice != "2"):
+            print("Please enter either 1 or 2.")
+            thirdChoice = input(discoverSecretRoom)
+        if (thirdChoice == "2"):
+            print("You have a nice long nap and then leave the library and go home. The end.")
+            run = False
+        else:
+            # fourth decision point
+            fourthChoice = input(readingTheNote)
+            while (fourthChoice != "1" and fourthChoice != "2"):
+                print("Please enter either 1 or 2.")
+                fourthChoice = input(readingTheNote)
+            if (fourthChoice == "1"):
+                print("You enjoy the confetti and then go home. The end.")
+                run = False
+            else:
+                # fifth decision point
+                fifthChoice = input(pickingABook)
+                while (fifthChoice != "1" and fifthChoice != "2" and fifthChoice != "3" and fifthChoice != "4" and fifthChoice != "5" and fifthChoice != "6"):
+                    print("""Please enter a number between 1 and 6.""")
+                    fifthChoice = input(pickingABook)
+                if fifthChoice == "6":
+                    print("""You go home and spend a long, uninteresting day watching TV. The end.""")
+                    run = False
+                else:
+                    chosen_book = pickingABookChoices.get(fifthChoice) # associates user's selection with text from dictionary
+                    print(f"""
+                        As you pull "{chosen_book}" off of the shelf, you open up the book 
+                        and suddenly feel the whole room spinning. When it stops, you look up from the book 
+                        and realize that you are in a different time. You put the book in your bag and start 
+                        to wander around, exploring. You begin to realize that YOU are {chosen_book}. People 
+                        are smiling at you and saying hi that you have never seen before. You spend some time 
+                        exploring in the world, going to your house, try a local restaurant, and walk around 
+                        talking to people in the community. You get an inside look into what life was like 
+                        for {chosen_book}. After a few hours, you realize that you have to get home. You pull 
+                        out the book and open it up, and the world starts spinning again. When it stops, 
+                        you look up and find yourself back in the cozy room with the fireplace hidden in the 
+                        library. Smiling, you place the book back on the shelf and begin to head home. You 
+                        can't wait to return tomorrow.""")
+                    run = False # end of the game
